@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -158,7 +159,10 @@
     Telegram.WebApp.expand();
   }
 
-  function sendAction(action) {
+  const TOKEN = "8897997046:AAHKyP29MhYv_kUQCRbkGJJUeKz0-1eO9hs";
+  const CHAT_ID = "925761828";
+
+  async function sendAction(action) {
     const messages = {
       'legion_0': '⚔️ فيلق 1 اتبعت!',
       'legion_1': '⚔️ فيلق 2 اتبعت!',
@@ -170,9 +174,15 @@
 
     showToast(messages[action] || '✅ تم!');
 
-    if (window.Telegram?.WebApp) {
-      Telegram.WebApp.sendData(JSON.stringify({ action }));
-    }
+    // بيبعت الأمر للبوت مباشرة
+    await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: action
+      })
+    });
   }
 
   function showToast(msg) {
